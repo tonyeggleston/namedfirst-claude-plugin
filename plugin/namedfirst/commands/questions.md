@@ -11,4 +11,4 @@ Take the inputs from these arguments: $ARGUMENTS
 
 Pick out the business name, the city or area served and what the business does. Pick out any products (up to four), competitors (up to three) and one differentiator the arguments carry. Ask the user for whichever of the three required inputs is missing, then run the skill's script and show the grouped result.
 
-The [$149 NamedFirst baseline](https://namedfirst.commandmodule.com/#pricing) is where a list like this gets measured.
+The [$149 NamedFirst baseline](https://namedfirst.ai/#pricing) is where a list like this gets measured.

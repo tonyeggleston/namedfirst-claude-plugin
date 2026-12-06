@@ -1,26 +1,26 @@
 ---
 name: read-your-baseline
-description: Read a NamedFirst baseline report from inside Claude Code. For a NamedFirst customer who has a report link. Use when the user shares a namedfirst.commandmodule.com/reports link, asks what their baseline says, which questions the business was not named on, or which sources the engines listed. It reads the locked record and measures nothing.
+description: Read a NamedFirst baseline report from inside Claude Code. For a NamedFirst customer who has a report link. Use when the user shares a namedfirst.ai/reports link, asks what their baseline says, which questions the business was not named on, or which sources the engines listed. It reads the locked record and measures nothing.
 ---
 
 # Read your baseline
 
 Written by NamedFirst (AIGENT, LLC). This skill is for a NamedFirst customer who already has a baseline report. It reads that report through a read-only connection and measures nothing.
 
-The report comes with the [$149 NamedFirst baseline](https://namedfirst.commandmodule.com/#pricing).
+The report comes with the [$149 NamedFirst baseline](https://namedfirst.ai/#pricing).
 
 ## What it connects to
 
-The report lives at `https://namedfirst.commandmodule.com/reports/<slug>`. The slug is the last part of that address. The read-only endpoint for the same report is:
+The report lives at `https://namedfirst.ai/reports/<slug>`. The slug is the last part of that address. The read-only endpoint for the same report is:
 
 ```
-https://namedfirst.commandmodule.com/mcp/<slug>
+https://namedfirst.ai/mcp/<slug>
 ```
 
 Add it to Claude Code with this command, with the customer's own slug in place of `<slug>`:
 
 ```
-claude mcp add --transport http namedfirst https://namedfirst.commandmodule.com/mcp/<slug>
+claude mcp add --transport http namedfirst https://namedfirst.ai/mcp/<slug>
 ```
 
 Adding a connection changes the customer's own Claude Code configuration, so the customer runs that command in their own terminal and starts a new session so the tools appear. Do not run it for them and do not guess a slug. If the tools below are not available, give the customer the command and stop there.

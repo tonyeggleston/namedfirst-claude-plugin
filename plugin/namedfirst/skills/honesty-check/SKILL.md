@@ -5,7 +5,7 @@ description: A plain-language checklist for reading an AI-visibility, SEO, GEO o
 
 # Honesty check
 
-Written by NamedFirst (AIGENT, LLC). This is the checklist NamedFirst holds its own pages to before they publish. The sourced version, with each engine company's own words and a link beside every quote, is the [Before you buy guide](https://namedfirst.commandmodule.com/before-you-buy).
+Written by NamedFirst (AIGENT, LLC). This is the checklist NamedFirst holds its own pages to before they publish. The sourced version, with each engine company's own words and a link beside every quote, is the [Before you buy guide](https://namedfirst.ai/before-you-buy).
 
 ## How to use it
 
@@ -103,4 +103,4 @@ A seller with plain answers to all eight is easy to compare. NamedFirst's own an
 
 ## One more thing
 
-NamedFirst offers a [$149 baseline](https://namedfirst.commandmodule.com/#pricing) for a business that wants these questions asked of seven engines and the record locked.
+NamedFirst offers a [$149 baseline](https://namedfirst.ai/#pricing) for a business that wants these questions asked of seven engines and the record locked.

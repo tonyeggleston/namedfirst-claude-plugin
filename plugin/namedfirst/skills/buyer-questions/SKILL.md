@@ -53,4 +53,4 @@ Do not answer these questions yourself and grade the answer. A model answering f
 
 ## Where the list goes next
 
-The [$149 NamedFirst baseline](https://namedfirst.commandmodule.com/#pricing) measures a list like this one: about 100 questions on seven engines, three passes, locked as a record. The buyer can review the list first, and it runs as written if NamedFirst hears nothing by the next business morning.
+The [$149 NamedFirst baseline](https://namedfirst.ai/#pricing) measures a list like this one: about 100 questions on seven engines, three passes, locked as a record. The buyer can review the list first, and it runs as written if NamedFirst hears nothing by the next business morning.

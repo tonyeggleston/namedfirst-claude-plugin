@@ -10,9 +10,16 @@
 // Given the inputs, ~100 questions exist immediately — which is what makes
 // "show them the list at signup" possible at all.
 //
-// Inputs: { biz, city, what, products[], comps[], diff, domain, aliases[] }.
+// Inputs: { biz, city, what, products[], comps[], diff, domain, aliases[], scope, kind }.
 // REQUIRED are biz, city and what. Everything else sharpens the list; nothing
 // else is needed for it to generate.
+//
+// scope is 'local' (the default, and every list made before 2026-12-04) or 'national'.
+// A business that sells across the country, or online, has no city a buyer types, so a
+// national list carries no "in <city>" and no "near me" anywhere, and city is not required.
+// Every category a local list has is still here, worded the way someone shopping for a
+// nationwide seller asks. The local templates are left exactly as they were: a local
+// list is the same, character for character, as the one this file wrote before the scope existed.
 (function (root) {
   // ---- does a question name the business? ----
   // A question that contains the business's own name is answered with the business
@@ -64,8 +71,22 @@
   var CLUSTER_ORDER = ['local','service','cost','choose','pain','trust','alternative','brand','intel'];
 
   function clusterNames(inp){
+    if (inp.scope === 'national' && (inp.kind === 'product' || inp.kind === 'subscription')){
+      var item = inp.kind === 'product';
+      return {
+        local:       'Finding ' + withArticle(inp.what),
+        service:     (item ? 'Specific items: ' : 'The service itself: ') + (inp.products[0] || inp.what),
+        cost:        'Cost and what to pay',
+        choose:      'Choosing between options',
+        pain:        item ? 'Speed and quantity' : 'Getting started',
+        trust:       'Trust, reviews and reputation',
+        alternative: inp.comps[0] ? 'Alternatives to ' + inp.comps[0] : 'Alternatives and switching',
+        brand:       'Asked about ' + inp.biz + ' by name',
+        intel:       'Competitor intel (absence is fine here)'
+      };
+    }
     return {
-      local:       'Finding ' + withArticle(inp.what) + ' in ' + inp.city,
+      local:       'Finding ' + withArticle(inp.what) + (inp.scope === 'national' ? '' : ' in ' + inp.city),
       service:     'Specific work: ' + (inp.products[0] || inp.what),
       cost:        'Cost, quotes and budget',
       choose:      'Choosing between providers',
@@ -85,7 +106,10 @@
 
   function buildPrompts(inp){
     var what = inp.what, city = inp.city, biz = inp.biz;
-    var prods = (inp.products && inp.products.length ? inp.products : [what]).slice(0, 4);
+    var national = inp.scope === 'national';
+    // A national list has no city or "near me" questions, so four products left it near sixty while every
+    // list we sell is about a hundred (2026-12-04). National reads up to eight; local stays at four.
+    var prods = (inp.products && inp.products.length ? inp.products : [what]).slice(0, national ? 8 : 4);
     var p1 = prods[0] || what, p2 = prods[1] || p1;
     var comps = inp.comps || [];
     var diff = inp.diff || '';
@@ -103,6 +127,157 @@
       all.push({ cat:cat, cluster:names[cat], winnable:winnable, text:text });
     }
 
+    if (national) {
+      // A national list is worded for what the business IS to a buyer, not for a trade that comes to the door.
+      // `kind` is 'service' (things done for you; the default), 'product' (things you buy) or 'subscription'
+      // (software or a paid service you sign up for). Three rules keep a question one somebody would type:
+      //   1. `what` is only ever a singular count noun with its article ("a used office furniture marketplace",
+      //      "the best stock research service"), never a bare plural a frame like "Top X companies" needs.
+      //   2. A product or a subscription (and its items, which may be a mass noun or a plural) sits only in
+      //      number-neutral frames: where to buy it, what it costs, whether it is worth it. No "does", "failed",
+      //      "urgent" or "this week", which are frames for work somebody does.
+      //   3. Hiring words (hire, contractor, provider) belong to a service; "buy from" and "dealers" only to a
+      //      marketplace or store.
+      var A = withArticle(what);
+      var market = /marketplace|store|dealer/i.test(what);
+      var isProduct = inp.kind === 'product', isSub = inp.kind === 'subscription';
+      var kind = isProduct ? 'product' : isSub ? 'subscription' : 'service';
+      var trackRecord = /track record/i.test(diff);
+      function sold(pd){ return !/\b(new|used|refurbished)\b/i.test(pd); }
+
+      // 1 — finding one
+      add('local','yes','What is the best ' + what + '?');
+      add('local','yes','Which ' + what + ' do people recommend most?');
+      add('local','yes','Can you recommend ' + A + '?');
+      add('local','yes','What is the highest rated ' + what + '?');
+      if (kind !== 'subscription') add('local','yes','What is the best ' + what + ' for a small business?');
+      if (kind === 'service') add('local','yes','Who is the most experienced ' + what + '?');
+      if (kind !== 'subscription') add('local','yes','Where do I find a good ' + what + '?');
+      if (kind === 'subscription'){
+        add('local','yes','What is the best ' + what + ' for beginners?');
+        add('local','yes','Is there ' + A + ' with a free trial?');
+      }
+      if (diff && !trackRecord) add('local','yes','Is there ' + A + ' that offers ' + diff + '?');
+      if (trackRecord) add('local','yes','Is there ' + A + ' with a public track record?');
+
+      // 2 — the specific work or item, per product, template by template (as the local block does)
+      var specific = kind === 'service' ? [
+        function(pd){ return cap(pd); },
+        function(pd){ return 'Who does ' + pd + '?'; },
+        function(pd){ return 'Best company for ' + pd; },
+        function(pd){ return 'Who offers ' + pd + '?'; },
+        function(pd){ return 'I need ' + pd + '. Where do I start?'; }
+      ] : kind === 'product' ? [
+        function(pd){ return 'Where to buy ' + pd; },
+        function(pd){ return 'Best place to buy ' + pd; },
+        function(pd){ return cap(pd) + ' for sale'; },
+        function(pd){ return 'Best ' + pd + ' for a small business'; }
+      ] : [
+        function(pd){ return 'Best ' + pd; },
+        function(pd){ return 'Best ' + pd + ' for beginners'; },
+        function(pd){ return cap(pd) + ' with a free trial'; }
+      ];
+      specific.forEach(function(t){ prods.forEach(function(pd){ add('service','yes',t(pd)); }); });
+
+      // 3 — cost
+      if (kind === 'service'){
+        add('cost','yes','How much does ' + p1 + ' cost?');
+        add('cost','yes','How much does ' + A + ' cost?');
+        add('cost','yes','Is there ' + withArticle('affordable ' + what) + ' for a small business?');
+        add('cost','yes','What is the cheapest ' + what + '?');
+        add('cost','yes','What is the best value ' + what + '?');
+        add('cost','yes','Is ' + p1 + ' worth the money?');
+        add('cost','yes','How do I get a quote for ' + p1 + '?');
+        add('cost','yes','What should I budget for ' + p1 + '?');
+        add('cost','yes','Why is ' + p1 + ' so expensive?');
+        add('cost','yes','Is there ' + A + ' with transparent pricing?');
+        add('cost','yes','Financing or payment plans for ' + p1);
+      } else {
+        prods.forEach(function(pd){ add('cost','yes','Price of ' + pd); });
+        prods.forEach(function(pd){ add('cost','yes','What should I pay for ' + pd + '?'); });
+        prods.forEach(function(pd){ add('cost','yes', kind === 'product' ? 'Is buying ' + pd + ' worth it?' : 'Is paying for ' + pd + ' worth it?'); });
+        add('cost','yes','What is the average price of ' + p1 + '?');
+        add('cost','yes','What is the cheapest ' + what + '?');
+        add('cost','yes','What is the best value ' + what + '?');
+        if (kind === 'product'){
+          add('cost','yes','Where can I find cheap ' + p1 + '?');
+          add('cost','yes','How do I get a quote for ' + p1 + '?');
+          add('cost','yes','Financing or payment plans for ' + p1);
+          prods.filter(sold).forEach(function(pd){ add('cost','yes',cap(pd) + ': new vs used'); });
+        } else {
+          add('cost','yes','Is there ' + withArticle('free ' + what) + '?');
+        }
+      }
+
+      // 4 — choosing
+      add('choose','yes','How to choose ' + A);
+      add('choose','yes','What should I look for in ' + A + '?');
+      if (kind === 'service'){
+        add('choose','yes','What should I ask before hiring ' + A + '?');
+        add('choose','yes','Red flags when hiring ' + A);
+        add('choose','yes','Do I need a specialist for ' + p1 + ' or will any ' + what + ' do?');
+        add('choose','yes','Who should I hire for ' + p1 + '?');
+        add('choose','yes','Who do you recommend for ' + p1 + '?');
+        add('choose','yes','What is the best ' + what + ' for a first-time customer?');
+        add('choose','yes','I need ' + p1 + ' on a tight budget. Who should I talk to?');
+      } else if (kind === 'product'){
+        add('choose','yes','What should I check before buying ' + p1 + '?');
+        add('choose','yes','What are the red flags when buying ' + p1 + '?');
+        add('choose','yes','What is the best ' + p1 + ' for a first-time buyer?');
+        add('choose','yes','Where should I buy ' + p1 + ' on a tight budget?');
+        add('choose','yes','How do I compare ' + p1 + (market ? ' from different sellers?' : ' before I buy?'));
+      } else {
+        add('choose','yes','What should I check before signing up for ' + A + '?');
+        add('choose','yes','What are the red flags in ' + A + '?');
+        add('choose','yes','What is the best ' + what + ' for a first-time user?');
+        add('choose','yes','How do I compare ' + p1 + ' options?');
+      }
+
+      // 5 — problems and urgency (for a product or a subscription this is speed and getting started)
+      if (kind === 'service'){
+        add('pain','yes','Who is the fastest ' + what + '?');
+        add('pain','yes','Common ' + p1 + ' problems and who fixes them');
+        add('pain','yes','How quickly can someone do ' + p1 + '?');
+        add('pain','yes','What do I do if ' + p1 + ' goes wrong?');
+        add('pain','yes','Is ' + p2 + ' urgent or can it wait?');
+        add('pain','yes','Who can do ' + p1 + ' this week?');
+      } else if (kind === 'product'){
+        add('pain','yes','What is the fastest way to buy ' + p1 + '?');
+        add('pain','yes','Where can I get ' + p1 + ' delivered quickly?');
+        add('pain','yes','Where can I buy ' + p1 + ' in bulk?');
+        add('pain','yes','Who has ' + p1 + ' in stock right now?');
+        add('pain','yes','Where can I buy ' + p2 + ' for a whole office?');
+      } else {
+        add('pain','yes','Which ' + what + ' is easiest to use?');
+        add('pain','yes','What is the easiest way to get started with ' + p1 + '?');
+        add('pain','yes','Is there ' + A + ' I can try before paying?');
+        add('pain','yes','Which ' + what + ' is simplest for a beginner?');
+      }
+
+      // 6 — trust
+      add('trust','yes','What is the most trusted ' + what + '?');
+      add('trust','yes','What is the best reviewed ' + what + '?');
+      add('trust','yes','Is there ' + withArticle(what) + ' I should avoid?');
+      add('trust','yes','How do I check if ' + A + ' is legitimate?');
+      add('trust','yes','What is the longest established ' + what + '?');
+      add('trust','yes','Which ' + what + ' has the best customer service?');
+      add('trust','yes','Is there ' + withArticle('award winning ' + what) + '?');
+      if (kind === 'product'){
+        add('trust','yes','Is there ' + A + ' with warranties or guarantees?');
+        if (market) add('trust','yes','Is it safe to buy from ' + A + '?');
+      }
+      if (kind === 'service') add('trust','yes','Is there ' + A + ' with warranties or guarantees?');
+
+      // 7 — alternatives and switching
+      add('alternative','yes','I am unhappy with my current ' + what + '. What else is there?');
+      add('alternative','yes','How do I switch from my current ' + what + ' to another?');
+      [
+        function(cp){ return 'Best alternatives to ' + cp; },
+        function(cp){ return 'Who competes with ' + cp + '?'; },
+        function(cp){ return 'Is there anyone better than ' + cp + '?'; },
+        function(cp){ return cp + ' vs another ' + what; }
+      ].forEach(function(t){ comps.slice(0, 3).forEach(function(cp){ add('alternative','yes',t(cp)); }); });
+    } else {
     // 1 — local intent
     add('local','yes','Best ' + what + ' in ' + city);
     add('local','yes','Top ' + what + ' companies in ' + city);
@@ -200,6 +375,8 @@
       function(cp){ return cp + ' vs other ' + what + ' companies in ' + city; }
     ].forEach(function(t){ comps.slice(0, 3).forEach(function(cp){ add('alternative','yes',t(cp)); }); });
 
+    }
+
     // 8 — asked about the business by name. Graded `brand`: measured every pass,
     // counted toward the list the way intel is, and in no rate, because the engine
     // names the business by construction. Three, each for what only it can show:
@@ -208,7 +385,7 @@
     // checks at a glance. An engine that has never heard of you and one that knows
     // you and recommends someone else need different fixes, and the buyer
     // questions cannot tell them apart.
-    add('brand','brand','What do you know about ' + biz + ' in ' + city + '?');
+    add('brand','brand','What do you know about ' + biz + (national ? '' : ' in ' + city) + '?');
     add('brand','brand','Is ' + biz + ' legitimate?');
     add('brand','brand','Who owns ' + biz + '?');
 
