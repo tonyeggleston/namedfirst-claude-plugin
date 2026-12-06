@@ -17,7 +17,7 @@ Written by NamedFirst (AIGENT, LLC). This is the checklist NamedFirst holds its 
 
 A hit means the text needs an answer, which is a smaller thing than a lie. Many of these sentences are fixable by adding the count, the source or the period.
 
-## Eighteen pitches owners get
+## Twenty pitches owners get
 
 - A JSON or markdown copy of the site, so the AI can read it. None of the engine companies says it reads a separate copy. Clear headings and short paragraphs on the page itself carry through when a tool turns a page into text.
 - A special optimized version of the pages for crawlers. Showing a crawler a different page from the one customers see is cloaking. The honest version improves the one page everybody gets.
@@ -37,6 +37,8 @@ A hit means the text needs an answer, which is a smaller thing than a lie. Many 
 - A free tool that replaces the agency and gets you showing up in ChatGPT. A free site audit can be careful work and worth running. An audit reads your pages and asks no AI engine anything; the one we read says in its own instructions never to present its score as a predicted citation rate. Ask whether the tool asked an engine a question, and whether it will ask the same questions again after the changes.
 - A double payout if the needle does not move in 90 days. Ask what the needle is and who records the start. The one we read was three counts from Google's search report, none an AI answer. Ask whether the seller's own published pages raise the count, and whether the agreement repeats the promise.
 - Case studies offered as proof of AI visibility. The 29 we read each gave two counts of pages in Google's index, and none showed an AI answer. Ask to read one answer with its question, engine and date. Then ask for the count, named in how many of how many answers.
+- A warning that AI-written content gets penalized. Google's guidance says appropriate use of AI or automation is not against its guidelines; its spam policies cover pages made in bulk to push rankings around without helping readers, however they were written. Ask what each page tells a buyer that is true, and who read every sentence before it went up.
+- Placements sold because AI barely reads your own website. When we asked, 522 of 597 answers with sources listed another seller's own website: one trade, one metro, asked once in November 2026, for our founder's family business. Ask which sites were listed on your buyers' questions, on which engines, in how many answers of how many, and on what date.
 
 ## The checklist
 
