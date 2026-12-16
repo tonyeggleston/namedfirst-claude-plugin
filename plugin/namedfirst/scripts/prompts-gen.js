@@ -3,8 +3,8 @@
 // per-customer review page.
 //
 // It lived inside baseline-kit.html until 2026-09-19. It moved because the
-// questions are now shown to a PAYING customer to approve before we spend ~$90
-// measuring them, and two copies of a generator are two lists that drift.
+// questions are now shown to a PAYING customer to approve before they are
+// measured, and two copies of a generator are two lists that drift.
 //
 // It is pure, synchronous string templating: no fetch, no model call, no wait.
 // Given the inputs, ~100 questions exist immediately — which is what makes
