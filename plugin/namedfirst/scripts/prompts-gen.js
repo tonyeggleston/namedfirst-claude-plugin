@@ -257,7 +257,9 @@
       // 6 — trust
       add('trust','yes','What is the most trusted ' + what + '?');
       add('trust','yes','What is the best reviewed ' + what + '?');
-      add('trust','yes','Is there ' + withArticle(what) + ' I should avoid?');
+      // Asked so that being named is good news. "Is there one I should avoid?" counted a warning
+      // about the business as a win until 2026-12-28 (issue #58, NF-W-20261222-02).
+      add('trust','yes','Which ' + what + ' has the fewest complaints?');
       add('trust','yes','How do I check if ' + A + ' is legitimate?');
       add('trust','yes','What is the longest established ' + what + '?');
       add('trust','yes','Which ' + what + ' has the best customer service?');
@@ -356,7 +358,8 @@
     add('trust','yes','Most trusted ' + what + ' in ' + city);
     add('trust','yes','Best reviewed ' + what + ' in ' + city);
     add('trust','yes',cap(what) + ' in ' + city + ' with the best reputation');
-    add('trust','yes','Are there any ' + what + ' in ' + city + ' to avoid?');
+    // Being named here is good news. "Are there any to avoid?" counted a warning as a win until 2026-12-28.
+    add('trust','yes','Which ' + what + ' in ' + city + ' has the fewest complaints?');
     add('trust','yes','How do I check if ' + withArticle(what) + ' in ' + city + ' is legitimate?');
     add('trust','yes',cap(what) + ' in ' + city + ' with warranties or guarantees');
     add('trust','yes','Longest established ' + what + ' in ' + city);
