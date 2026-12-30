@@ -1,6 +1,6 @@
 # NamedFirst for Claude Code
 
-Written by NamedFirst (AIGENT, LLC). Free, MIT licensed.
+Written by NamedFirst (AIgent, LLC). Free, MIT licensed.
 
 NamedFirst is a service for businesses that want to be named when ChatGPT, Claude, Gemini or Perplexity answer "who should I hire for this." This plugin carries three small pieces of that work into Claude Code: the buyer-question generator we ship, the honesty checklist we hold our own pages to, and a reader for a NamedFirst baseline report.
 
@@ -29,4 +29,4 @@ It does not answer the buyer questions for you and grade the answer. A model ans
 
 ## Who wrote it
 
-NamedFirst, a product of AIGENT, LLC, at [NamedFirst.ai](https://namedfirst.ai). Questions to hello@commandmodule.com.
+NamedFirst, a product of AIgent, LLC, at [NamedFirst.ai](https://namedfirst.ai). Questions to hello@commandmodule.com.
