@@ -3,7 +3,7 @@ description: Generate the buyer questions for a business, graded yes, intel or b
 argument-hint: <business name>, <city or area>, <what it does>, then any products, competitors or a differentiator
 ---
 
-Written by NamedFirst (AIGENT, LLC).
+Written by NamedFirst (AIgent, LLC).
 
 Use the buyer-questions skill to generate the list. This command only generates questions and measures nothing.
 

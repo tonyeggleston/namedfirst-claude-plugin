@@ -5,7 +5,7 @@ description: Read a NamedFirst baseline report from inside Claude Code. For a Na
 
 # Read your baseline
 
-Written by NamedFirst (AIGENT, LLC). This skill is for a NamedFirst customer who already has a baseline report. It reads that report through a read-only connection and measures nothing.
+Written by NamedFirst (AIgent, LLC). This skill is for a NamedFirst customer who already has a baseline report. It reads that report through a read-only connection and measures nothing.
 
 The report comes with the [$149 NamedFirst baseline](https://namedfirst.ai/#pricing).
 

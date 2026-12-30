@@ -5,7 +5,7 @@ description: A plain-language checklist for reading an AI-visibility, SEO, GEO o
 
 # Honesty check
 
-Written by NamedFirst (AIGENT, LLC). This is the checklist NamedFirst holds its own pages to before they publish. The sourced version, with each engine company's own words and a link beside every quote, is the [Before you buy guide](https://namedfirst.ai/before-you-buy).
+Written by NamedFirst (AIgent, LLC). This is the checklist NamedFirst holds its own pages to before they publish. The sourced version, with each engine company's own words and a link beside every quote, is the [Before you buy guide](https://namedfirst.ai/before-you-buy).
 
 ## How to use it
 

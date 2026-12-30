@@ -5,7 +5,7 @@ description: Generate the list of questions a buyer asks an AI engine before hir
 
 # Buyer questions
 
-Written by NamedFirst (AIGENT, LLC). The generator is the same file the free NamedFirst Baseline Kit uses.
+Written by NamedFirst (AIgent, LLC). The generator is the same file the free NamedFirst Baseline Kit uses.
 
 This skill generates questions and measures nothing. It never asks an engine anything and never reports who gets named.
 
